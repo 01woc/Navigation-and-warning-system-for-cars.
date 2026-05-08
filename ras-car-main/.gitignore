@@ -1,0 +1,8 @@
+# RAS Car - Flutter Pi App
+
+.env
+build/
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies

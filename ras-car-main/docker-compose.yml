@@ -1,0 +1,36 @@
+services:
+  build:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+      - flutter-cache:/opt/flutter
+      - pub-cache:/root/.pub-cache
+    working_dir: /app
+    command: >
+      bash -c "
+        flutter pub get &&
+        flutterpi_tool build --arch=arm64 --release &&
+        echo '✅ Build complete! Output in build/flutter_assets/'
+      "
+
+  build-debug:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+      - flutter-cache:/opt/flutter
+      - pub-cache:/root/.pub-cache
+    working_dir: /app
+    command: >
+      bash -c "
+        flutter pub get &&
+        flutterpi_tool build --arch=arm64 --debug &&
+        echo '✅ Debug build complete!'
+      "
+
+volumes:
+  flutter-cache:
+  pub-cache:
